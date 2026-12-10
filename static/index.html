@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shortlink Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header><div class="mark" aria-hidden="true">↗</div><h1>Shortlink Lab</h1></header>
+    <section class="card create">
+      <h2>Create a short link</h2>
+      <form id="create">
+        <label>Destination URL<input name="url" type="url" placeholder="https://example.com/article" required maxlength="2048"></label>
+        <label>Custom alias <small>(optional)</small><input name="alias" pattern="[a-zA-Z0-9_\-]{3,40}" placeholder="spring-launch" maxlength="40"></label>
+        <button>Shorten link</button>
+      </form>
+      <p id="notice" role="status" hidden></p>
+    </section>
+    <section class="card" aria-labelledby="links-title">
+      <h2 id="links-title">Your links</h2>
+      <ul id="links"><li>Loading links…</li></ul>
+    </section>
+    <section class="card" id="analytics" hidden aria-labelledby="analytics-title">
+      <div class="split"><h2 id="analytics-title">Link analytics</h2><button type="button" id="refresh" class="secondary">Refresh</button></div>
+      <p id="summary"></p>
+      <div id="chart" aria-hidden="true"></div>
+      <div id="axis" aria-hidden="true"></div>
+      <details><summary>Daily totals</summary><table><thead><tr><th scope="col">UTC date</th><th scope="col">Visits</th></tr></thead><tbody id="days"></tbody></table></details>
+    </section>
+  </main>
+</body>
+</html>

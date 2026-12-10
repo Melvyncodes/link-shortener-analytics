@@ -1,0 +1,30 @@
+:root{font:16px/1.5 system-ui,sans-serif;color:#17283a;background:#eff4f7;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:940px;margin:auto;padding:2.5rem 1rem 4rem}
+header,.split{display:flex;align-items:center;gap:1rem}
+header{margin-bottom:1.5rem}
+.mark{display:grid;place-items:center;background:#12384b;color:white;width:2.6rem;height:2.6rem;border-radius:12px;font-size:1.6rem}
+h1,h2,p{margin:0} h1{font-size:clamp(1.8rem,5vw,2.6rem);letter-spacing:-.055em} h2{font-size:1.2rem}
+.card{background:white;border:1px solid #d8e3e9;border-radius:18px;padding:1.35rem;margin-bottom:1rem}
+.create{border-top:4px solid #16776a}
+form{display:grid;grid-template-columns:2fr 1fr auto;gap:.85rem;align-items:end;margin-top:1rem}
+label{display:grid;gap:.35rem;font-weight:650} small{display:contents;color:#465d70;font-weight:400}
+input,button{font:inherit;border-radius:9px;padding:.63rem .75rem}
+input{width:100%;border:1px solid #8ba2ae}
+button{border:1px solid transparent;background:#126358;color:white;font-weight:650;cursor:pointer}
+button:hover{filter:brightness(.92)} button:disabled{opacity:.6;cursor:wait}
+.secondary{background:#edf5f5;color:#174842;border-color:#b8d3cf}
+ul{padding:0;margin:.75rem 0 0;list-style:none}
+li{padding:.65rem 0;border-bottom:1px solid #e4ecef}
+li:last-child{border-bottom:0}
+.link-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto auto auto;gap:.75rem;align-items:center}
+.link-row a,.destination{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+a{color:#116457;font-weight:650}
+.split{justify-content:space-between}
+#notice,#summary{margin-top:.85rem}
+#chart{height:120px;display:grid;grid-template-columns:repeat(30,1fr);gap:3px;align-items:end;border-bottom:1px solid #8ba2ae;margin-top:1rem}
+.bar{background:#16776a;border-radius:4px 4px 0 0}
+#axis{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;color:#465d70;margin:.35rem 0 1rem}
+summary{cursor:pointer} table{width:100%;text-align:left;margin-top:.75rem;border-collapse:collapse} th,td{padding:.3rem;border-bottom:1px solid #e4ecef}
+@media(max-width:680px){form{grid-template-columns:1fr}.link-row{grid-template-columns:1fr auto auto}.destination{grid-column:1/-1}}
