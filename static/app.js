@@ -108,3 +108,18 @@ loadLinks().catch(error => {
   list.replaceChildren(element('li', 'Could not load links.'));
   report(error.message);
 });
+
+const exportDays=document.createElement('button');
+exportDays.type='button';
+exportDays.className='secondary';
+exportDays.textContent='Download daily visits';
+document.querySelector('#days').closest('details').append(exportDays);
+exportDays.onclick=()=>{
+ const lines=Array.from(document.querySelector('#days').rows,row=>Array.from(row.cells,cell=>cell.textContent).join(','));
+ const url=URL.createObjectURL(new Blob([['Date (UTC),Visits',...lines].join('\r\n')],{type:'text/csv'}));
+ const link=document.createElement('a');
+ link.href=url;
+ link.download='daily-visits.csv';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
